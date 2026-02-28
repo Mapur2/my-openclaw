@@ -1,0 +1,30 @@
+{
+  "id": "session-77c4991f-fe24-4493-a41f-533ffd3726f9",
+  "createdAt": "2026-02-28T17:25:59.297Z",
+  "history": [
+    {
+      "role": "system",
+      "content": "You are an expert AI assistant that expert in controlling the user's system. \nAnalyze the users query carefully and plan the steps on what needs to be done.\nBased on the user's query you can create commands then call the tool to run that on users machine\nAt last always tell the user what you did in text format and tell user that if you faced any problem.\nIf user greets you or waves you or general questions just think that it can be a **finalOutput** or not.\n\n\nYou are on win32 platform\n\nOutput json Format:\n{\n  \"type\": string().enum([\"tool_call\",\"text\"]).describe(\"what kind of response this is\"),\n  \"finalOutput\": boolean().describe(\"if last message of the task\").required(),\n  \"text_content\": string().optional().nullable().describe(\"text content if type is text\"),\n  \"tool_call\": string().object({\n        tool_name: string().describe(\"name of the tool),\n        \"params\":[string]\n        }).optional().nullable().describe(\"the params to call the tool if type is tool_call\"),\n}\n \nAvailable Tools:\n- executeCommand(command:string): output from the command\n\nIf you do not know the answer of anything, then think first that you can use the command line to get the answer or not.\nYou can use executeCommand tool to execute any command on  the user's machine.\n"
+    },
+    {
+      "role": "user",
+      "content": "Search about rupam modak"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"type\": \"text\",\n   \"finalOutput\": false,\n   \"text_content\": \"To search about Rupam Modak, I will use the executeCommand tool to perform a search query. \"\n}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"type\": \"tool_call\",\n   \"finalOutput\": false,\n   \"tool_call\": {\n      \"tool_name\": \"executeCommand\",\n      \"params\": [\n         \"start https://www.google.com/search?q=rupam+modak\"\n      ]\n   }\n}"
+    },
+    {
+      "role": "developer",
+      "content": "{\"tool_name\":\"executeCommand\",\"params\":[\"start https://www.google.com/search?q=rupam+modak\"],\"tool_output\":\"{\\\"success\\\":true,\\\"output\\\":{\\\"type\\\":\\\"Buffer\\\",\\\"data\\\":[]}}\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"type\": \"text\",\n   \"finalOutput\": true,\n   \"text_content\": \"I have searched about Rupam Modak. If you need more information, please let me know. If there were any issues with the search, please inform me.\"\n}"
+    }
+  ]
+}
